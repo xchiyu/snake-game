@@ -36,6 +36,7 @@ class Game {
         this.initCanvas();
         this.updateHighScoreDisplay();
         this.bindEvents();
+        this.render();
     }
     
     initCanvas() {
@@ -61,7 +62,13 @@ class Game {
     
     bindEvents() {
         window.addEventListener('keydown', (e) => this.handleKeyDown(e));
-        window.addEventListener('resize', () => this.initCanvas());
+        window.addEventListener('resize', () => {
+            this.initCanvas();
+            this.render();
+            if (this.gameStatus === 'running') {
+                this.startGameLoop();
+            }
+        });
         
         this.canvas.addEventListener('touchstart', (e) => this.handleTouchStart(e), { passive: true });
         this.canvas.addEventListener('touchmove', (e) => this.handleTouchMove(e), { passive: true });
